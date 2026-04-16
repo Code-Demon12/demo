@@ -1,0 +1,77 @@
+type UserId = principal;
+type Timestamp = int;
+type SessionStatus = 
+ variant {
+   completed;
+   pending;
+   scheduled;
+ };
+type SessionId = text;
+type Session = 
+ record {
+   id: SessionId;
+   meetingLink: opt text;
+   projectId: ProjectId;
+   scheduledAt: opt Timestamp;
+   status: SessionStatus;
+   userId: UserId;
+ };
+type ProjectId = text;
+type ProjectFilters = 
+ record {
+   category: opt ProjectCategory;
+   maxPrice: opt nat;
+   minPrice: opt nat;
+   techStack: opt text;
+ };
+type ProjectCategory = 
+ variant {
+   aiml;
+   business;
+   college;
+   ecommerce;
+   other;
+ };
+type Project = 
+ record {
+   category: ProjectCategory;
+   description: text;
+   downloadCount: nat;
+   features: vec text;
+   id: ProjectId;
+   isPremium: bool;
+   price: nat;
+   rating: float64;
+   techStack: vec text;
+   title: text;
+ };
+type OrderStatus = 
+ variant {
+   completed;
+   pending;
+   refunded;
+ };
+type OrderId = text;
+type Order = 
+ record {
+   amount: nat;
+   createdAt: Timestamp;
+   id: OrderId;
+   paymentMethod: text;
+   projectId: ProjectId;
+   status: OrderStatus;
+   userId: UserId;
+ };
+service : {
+  bookSession: (projectId: ProjectId) -> (Session);
+  createOrder: (projectId: ProjectId, paymentMethod: text) -> (Order);
+  getAllOrders: () -> (vec Order) query;
+  getAllSessions: () -> (vec Session) query;
+  getCategories: () -> (vec text) query;
+  getFeaturedProjects: () -> (vec Project) query;
+  getProjectById: (id: ProjectId) -> (opt Project) query;
+  getProjects: (filters: ProjectFilters) -> (vec Project) query;
+  getUserOrders: (userId: UserId) -> (vec Order) query;
+  getUserSessions: (userId: UserId) -> (vec Session) query;
+  updateSessionLink: (sessionId: SessionId, link: text) -> (bool);
+}

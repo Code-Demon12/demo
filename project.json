@@ -1,0 +1,24 @@
+{
+  "overview": "Rachanatva is a premium software project marketplace where college students, developers, and businesses can browse, purchase, and instantly access ready-made software projects complete with source code, documentation, and optional live expert sessions.",
+  "features": [
+    "Premium project marketplace with 7 full pages",
+    "Filterable project listing with category, price, and tech stack filters",
+    "Detailed project pages with tech badges, pricing, and what's included",
+    "User dashboard with downloaded projects and expert session booking",
+    "Admin panel for managing orders, sessions, and meeting links",
+    "Login/Register auth forms with clean minimal design",
+    "Checkout page with Razorpay, PayPal, and Bank Transfer options",
+    "Responsive design with blue/green accents and premium SaaS feel"
+  ],
+  "category": "marketplace",
+  "tags": [
+    "marketplace",
+    "software",
+    "projects",
+    "ecommerce",
+    "dashboard",
+    "react",
+    "tailwind"
+  ],
+  "last_updated": "2026-04-14T17:53:09.232Z"
+}
